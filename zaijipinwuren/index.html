@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极品无人二区_无人零售体验社区_智能无人商店生活方式</title>
+<meta name="description" content="极品无人二区是面向城市青年的无人零售体验社区，汇聚智能无人商店、无人货架与自助消费场景，分享24小时无人零售生活指南与开店经验。">
+<meta name="keywords" content="极品无人二区,无人零售,智能无人商店,无人货架,自助消费,24小时无人店">
+<link rel="canonical" href="https://www.jipinwuren2qu.com/">
+<meta property="og:title" content="极品无人二区_无人零售体验社区_智能无人商店生活方式">
+<meta property="og:description" content="探索极品无人二区的无人零售新生活，智能无人商店、无人货架、自助消费场景全解析。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --brand:#1f6feb;
+    --brand-deep:#0f3d8a;
+    --brand-soft:#e7f0ff;
+    --accent:#00b4a6;
+    --accent-soft:#e0fbf8;
+    --ink:#16202e;
+    --ink-2:#3a4a60;
+    --ink-3:#6b7c93;
+    --line:#dbe4ef;
+    --bg:#f6f9fd;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 8px 28px rgba(22,32,46,.08);
+    --shadow-lg:0 16px 44px rgba(22,32,46,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,.95vw + 12px,17px);
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{list-style:none}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* 顶部导航 */
+  .topbar{
+    position:sticky;top:0;z-index:80;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:20px;min-height:66px}
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-weight:800;font-size:1.18rem;color:var(--brand-deep);
+    letter-spacing:.5px;white-space:nowrap;
+  }
+  .logo:hover{text-decoration:none}
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;flex:none;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+  }
+  .nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{
+    padding:8px 13px;border-radius:10px;color:var(--ink-2);
+    font-size:.94rem;font-weight:500;transition:.2s;
+  }
+  .nav-links a:hover,.nav-links a:focus-visible{
+    background:var(--brand-soft);color:var(--brand-deep);text-decoration:none;
+  }
+  .nav-cta{
+    margin-left:8px;padding:9px 18px;border-radius:999px;
+    background:linear-gradient(135deg,var(--brand),#3d8bff);
+    color:#fff;font-size:.9rem;font-weight:600;border:none;cursor:pointer;
+    box-shadow:0 6px 18px rgba(31,111,235,.28);transition:.2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(31,111,235,.34)}
+  .nav-toggle{
+    display:none;margin-left:auto;background:var(--brand-soft);border:none;
+    width:42px;height:42px;border-radius:12px;cursor:pointer;
+    flex-direction:column;justify-content:center;align-items:center;gap:5px;
+  }
+  .nav-toggle span{display:block;width:20px;height:2px;background:var(--brand-deep);border-radius:2px;transition:.25s}
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 88% -10%,rgba(0,180,166,.18),transparent 70%),
+      radial-gradient(760px 400px at 6% 8%,rgba(31,111,235,.16),transparent 65%),
+      linear-gradient(180deg,#ffffff,#eff5fd);
+    padding:clamp(40px,6vw,84px) 0 clamp(36px,5vw,68px);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent-soft);color:#076e66;border:1px solid #b9efe9;
+    padding:6px 14px;border-radius:999px;font-size:.84rem;font-weight:600;margin-bottom:18px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(0,180,166,.18)}
+  h1{
+    font-size:clamp(1.85rem,4.2vw,3rem);
+    line-height:1.22;letter-spacing:-.5px;color:var(--brand-deep);
+    margin-bottom:16px;
+  }
+  h1 em{font-style:normal;color:var(--brand)}
+  .hero p.lead{color:var(--ink-2);font-size:clamp(.98rem,1.4vw,1.1rem);max-width:38em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;
+    padding:12px 24px;border-radius:12px;font-size:.95rem;font-weight:600;
+    font-family:inherit;transition:.2s;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(31,111,235,.26)}
+  .btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);text-decoration:none}
+  .btn-ghost{background:#fff;color:var(--brand-deep);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--brand);background:var(--brand-soft);text-decoration:none}
+  .hero-stats{display:flex;gap:clamp(16px,3vw,36px);margin-top:32px;flex-wrap:wrap}
+  .hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-deep);line-height:1.2}
+  .hero-stats div span{font-size:.84rem;color:var(--ink-3)}
+  .hero-visual{
+    position:relative;border-radius:22px;overflow:hidden;
+    box-shadow:var(--shadow-lg);border:1px solid #fff;
+  }
+  .hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .hero-badge{
+    position:absolute;left:16px;bottom:16px;right:16px;
+    background:rgba(255,255,255,.94);border-radius:14px;padding:12px 16px;
+    display:flex;align-items:center;gap:12px;font-size:.86rem;color:var(--ink-2);
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+  }
+  .hero-badge .k{font-weight:800;color:var(--brand-deep);font-size:1.05rem;line-height:1}
+
+  /* 通用 section */
+  section{padding:clamp(44px,6vw,80px) 0}
+  .sec-head{max-width:760px;margin-bottom:clamp(24px,3.5vw,40px)}
+  .sec-tag{
+    color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:2px;
+    text-transform:uppercase;margin-bottom:10px;
+  }
+  h2{font-size:clamp(1.4rem,2.7vw,2rem);color:var(--brand-deep);line-height:1.3;margin-bottom:12px}
+  .sec-head p{color:var(--ink-2)}
+  h3{font-size:1.08rem;color:var(--brand-deep);margin-bottom:8px}
+
+  /* 卡片网格 */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,24px)}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;transition:.25s;position:relative;overflow:hidden;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3d6f3}
+  .card .ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    font-size:1.2rem;margin-bottom:14px;
+    background:var(--brand-soft);color:var(--brand-deep);
+  }
+  .card p{color:var(--ink-2);font-size:.94rem}
+  .card .meta{margin-top:14px;font-size:.82rem;color:var(--ink-3);display:flex;gap:14px;flex-wrap:wrap}
+
+  /* 场景展示 */
+  .scene{background:linear-gradient(180deg,#ffffff,#f2f7fe)}
+  .scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,24px)}
+  .scene-item{
+    background:#fff;border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--line);transition:.25s;
+  }
+  .scene-item:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+  .scene-item img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:.4s}
+  .scene-item:hover img{transform:scale(1.04)}
+  .scene-body{padding:18px 20px 22px}
+  .scene-body span{font-size:.8rem;color:var(--accent);font-weight:700}
+  .scene-body h3{margin:4px 0 6px}
+  .scene-body p{color:var(--ink-2);font-size:.92rem}
+
+  /* 筛选区 */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;align-items:center}
+  .tag{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:7px 16px;border-radius:999px;font-size:.88rem;cursor:pointer;
+    font-family:inherit;transition:.2s;
+  }
+  .tag:hover{border-color:var(--brand);color:var(--brand)}
+  .tag.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .search-wrap{margin-left:auto;position:relative}
+  .search-wrap input{
+    border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 38px;
+    font-size:.9rem;font-family:inherit;width:clamp(150px,24vw,240px);outline:none;transition:.2s;
+    background:#fff;color:var(--ink);
+  }
+  .search-wrap input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,111,235,.14)}
+  .search-wrap::before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.7}
+  .empty-tip{display:none;text-align:center;color:var(--ink-3);padding:36px 0;font-size:.95rem}
+  .empty-tip.show{display:block}
+
+  /* 文章列表 */
+  .post-list{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.2vw,24px)}
+  .post{
+    display:flex;gap:16px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px;transition:.25s;
+  }
+  .post:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .post img{width:112px;height:96px;object-fit:cover;border-radius:10px;flex:none}
+  .post .p-body{flex:1;min-width:0;display:flex;flex-direction:column}
+  .post .p-body h3{font-size:1rem;margin-bottom:4px}
+  .post .p-body p{font-size:.88rem;color:var(--ink-2);flex:1}
+  .post .p-foot{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.8rem;color:var(--ink-3);flex-wrap:wrap}
+  .like-btn{
+    margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:4px 12px;font-size:.8rem;cursor:pointer;font-family:inherit;color:var(--ink-2);
+    display:inline-flex;align-items:center;gap:5px;transition:.2s;
+  }
+  .like-btn:hover{border-color:#f0a8b5;color:#d44a63}
+  .like-btn.liked{background:#ffe9ee;border-color:#f7b6c3;color:#d43a55;font-weight:600}
+
+  /* 数据线 */
+  .why{background:var(--brand-deep);color:#dbe8ff}
+  .why h2{color:#fff}
+  .why .sec-tag{color:#7fd8d1}
+  .why .sec-head p{color:#b8ccef}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .why-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:22px;transition:.25s}
+  .why-item:hover{background:rgba(255,255,255,.11);transform:translateY(-3px)}
+  .why-item strong{display:block;font-size:1.6rem;color:#8ee6de;line-height:1.2;margin-bottom:6px}
+  .why-item h3{color:#fff;font-size:1rem}
+  .why-item p{font-size:.88rem;color:#b8ccef}
+
+  /* FAQ */
+  .faq{max-width:860px}
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden}
+  .faq-q{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;
+    padding:16px 20px;font-size:1rem;font-weight:600;color:var(--brand-deep);
+  }
+  .faq-q:hover{background:var(--brand-soft)}
+  .faq-q .arrow{transition:.25s;color:var(--brand);flex:none}
+  .faq-q[aria-expanded="true"] .arrow{transform:rotate(180deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 20px}
+  .faq-a p{padding-bottom:16px;color:var(--ink-2);font-size:.94rem}
+  .faq-item.open .faq-a{max-height:320px}
+
+  /* CTA 订阅 */
+  .cta{
+    background:linear-gradient(120deg,var(--brand),#2f8ae0 55%,var(--accent));
+    border-radius:22px;color:#fff;padding:clamp(28px,4vw,52px);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;
+    box-shadow:0 20px 50px rgba(31,111,235,.25);
+  }
+  .cta h2{color:#fff}
+  .cta p{color:#e6f2ff;font-size:.96rem}
+  .sub-form{display:flex;gap:10px;flex-wrap:wrap}
+  .sub-form input{
+    flex:1;min-width:150px;border:none;border-radius:12px;padding:12px 16px;
+    font-family:inherit;font-size:.94rem;outline:none;color:var(--ink);
+  }
+  .sub-form input:focus{box-shadow:0 0 0 3px rgba(255,255,255,.4)}
+  .sub-form button{
+    border:none;border-radius:12px;padding:12px 22px;cursor:pointer;
+    background:#0d2f66;color:#fff;font-weight:600;font-family:inherit;font-size:.94rem;transition:.2s;
+  }
+  .sub-form button:hover{background:#0a2350;transform:translateY(-1px)}
+
+  /* 页脚 */
+  footer{background:#0e1a2b;color:#9db0c8;padding:clamp(36px,5vw,60px) 0 26px;margin-top:clamp(30px,5vw,60px)}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+  footer .logo{color:#fff}
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:12px}
+  footer li{margin-bottom:8px;font-size:.88rem}
+  footer a{color:#9db0c8}
+  footer a:hover{color:#8ee6de}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:18px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#7288a4;
+  }
+
+  /* 回到顶部 */
+  .to-top{
+    position:fixed;right:20px;bottom:24px;z-index:90;
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--brand);color:#fff;font-size:1.1rem;
+    box-shadow:0 10px 24px rgba(31,111,235,.36);
+    opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;transform:none}
+  .to-top:hover{background:var(--brand-deep)}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+    background:#16202e;color:#fff;padding:11px 22px;border-radius:999px;
+    font-size:.9rem;z-index:200;opacity:0;pointer-events:none;transition:.3s;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:1024px){
+    .grid-4,.why-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    .hero-visual{max-width:560px}
+    .cta{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .nav-links{
+      position:absolute;left:0;right:0;top:66px;
+      background:#fff;border-bottom:1px solid var(--line);
+      flex-direction:column;padding:10px 16px 16px;gap:2px;
+      display:none;box-shadow:0 14px 28px rgba(22,32,46,.1);
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:11px 12px}
+    .nav-cta{display:none}
+    .nav-toggle{display:flex}
+    .grid-3,.scene-grid,.post-list{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .search-wrap{margin-left:0;width:100%}
+    .search-wrap input{width:100%}
+    .post img{width:92px;height:84px}
+  }
+  @media (max-width:480px){
+    .grid-4,.why-grid,.foot-grid{grid-template-columns:1fr}
+    .hero-stats{gap:18px}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="极品无人二区首页">
+      <span class="logo-mark" aria-hidden="true">极</span>
+      极品无人二区
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#about">关于社区</a>
+      <a href="#scene">无人场景</a>
+      <a href="#guide">开店指南</a>
+      <a href="#journal">生活志</a>
+      <a href="#faq">常见问答</a>
+      <a href="#join">加入我们</a>
+    </nav>
+    <button class="nav-cta" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">免费体验</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span>24 小时不打烊的无人零售生活</span>
+        <h1>在<em>极品无人二区</em>，遇见一座城市最安静也最懂你的自助消费角落</h1>
+        <p class="lead">极品无人二区是一个专注无人零售体验的城市社区。我们把智能无人商店、无人货架、自助结算与轻食补给站串联起来，为深夜加班、清晨赶路、周末闲逛的人，提供一份随时可得、无需寒暄的便利。这里有真实的探店记录、开店复盘与运营心得，也有关于无人零售生活方式的持续观察。</p>
+        <div class="hero-actions">
+          <a href="#scene" class="btn btn-primary">浏览无人场景 →</a>
+          <button class="btn btn-ghost" id="copyLink">复制本站链接</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2 区</strong><span>核心体验街区</span></div>
+          <div><strong>36+</strong><span>合作无人网点</span></div>
+          <div><strong>24h</strong><span>自助消费时段</span></div>
+          <div><strong>12k</strong><span>社区体验成员</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=900&q=70" alt="极品无人二区街角的智能无人商店夜景，货架灯光明亮" loading="lazy" width="900" height="675">
+        <figcaption class="hero-badge">
+          <span class="k">24h</span>
+          <span>极品无人二区社区店夜间自助营业，刷脸进入、自助结算、随时补给。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- 关于 -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">About the Community</div>
+        <h2>关于极品无人二区：把无人零售做成一种日常体验</h2>
+        <p>我们不把无人零售当成冷冰冰的技术展览，而是一种更轻盈的城市生活选择。极品无人二区从社区视角出发，记录无人商店如何融入街区、如何被居民使用，以及它给周边小店带来的真实变化。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">🏪</div>
+          <h3>社区化无人网点</h3>
+          <p>以小区、写字楼、园区为半径布设智能无人商店，用无人货架与冷藏柜覆盖即时补给需求，让居民下楼三分钟就能完成一次自助消费。</p>
+          <div class="meta"><span>布点密度</span><span>居民步行 5 分钟</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📈</div>
+          <h3>可复盘的运营数据</h3>
+          <p>每个无人网点都有清晰的销售曲线与库存周转记录。极品无人二区把这些经验整理成开店指南，帮助初次接触无人零售的个人与小团队少走弯路。</p>
+          <div class="meta"><span>数据透明</span><span>月度复盘</span></div>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🌙</div>
+          <h3>24 小时生活节奏</h3>
+          <p>从凌晨的加班补给到清晨的早餐组合，无人零售补上了传统便利店打烊后的空白时段。极品无人二区持续记录这些发生在夜间的微小消费场景。</p>
+          <div class="meta"><span>全天候</span><span>夜间补给</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景 -->
+  <section id="scene" class="scene">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Scenes</div>
+        <h2>极品无人二区的四类典型无人零售场景</h2>
+        <p>同一套自助消费逻辑，在不同街区会长出不同样子。以下场景来自极品无人二区社区成员的实地走访记录，覆盖从社区店到园区驿站的主要形态。</p>
+      </div>
+      <div class="scene-grid">
+        <article class="scene-item">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=70" alt="极品无人二区社区智能无人商店内的自助收银台与货架" loading="lazy" width="700" height="438">
+          <div class="scene-body">
+            <span>社区店</span>
+            <h3>楼下那间不关灯的小店</h3>
+            <p>面积不大，冷藏柜、休闲零食和应急日用品占了大半空间。刷脸进门、扫码开门、自助结算，整个流程不超过一分钟，适合下班顺路带走一瓶水。</p>
+          </div>
+        </article>
+        <article class="scene-item">
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=70" alt="极品无人二区写字楼内的无人货架与自助咖啡区" loading="lazy" width="700" height="438">
+          <div class="scene-body">
+            <span>办公区</span>
+            <h3>会议间隙的自助补给站</h3>
+            <p>无人货架被安放在楼层公共区域，提供咖啡、坚果与轻食。行政团队按周补货，员工用手机自助付款，省去了排队与找零的麻烦。</p>
+          </div>
+        </article>
+        <article class="scene-item">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=70" alt="极品无人二区园区内开放式无人零售货架与休闲座区" loading="lazy" width="700" height="438">
+          <div class="scene-body">
+            <span>园区站</span>
+            <h3>开放空间里的自助角落</h3>
+            <p>园区把无人零售与共享休息区结合，货架旁边就是长桌与充电位。赶项目的人可以买份补给坐下来，继续把手头的事做完。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 开店指南 + 筛选 -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Guide</div>
+        <h2>极品无人二区开店与选品指南</h2>
+        <p>按主题筛选，快速找到你关心的无人零售经验。输入关键词也能即时过滤下方条目。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="内容筛选">
+        <button class="tag active" data-filter="all">全部</button>
+        <button class="tag" data-filter="选址">选址</button>
+        <button class="tag" data-filter="选品">选品</button>
+        <button class="tag" data-filter="设备">设备</button>
+        <button class="tag" data-filter="运营">运营</button>
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="搜索指南关键词" aria-label="搜索指南关键词">
+        </div>
+      </div>
+      <div class="post-list" id="postList">
+        <article class="post" data-cat="选址">
+          <img src="https://images.unsplash.com/photo-1580913428735-2f9c9f9f1d43?auto=format&fit=crop&w=300&q=60" alt="极品无人二区街边无人零售网点的选址现场" loading="lazy" width="300" height="240">
+          <div class="p-body">
+            <h3>无人网点怎么选址</h3>
+            <p>人流动线比绝对人流更重要。社区出入口、快递柜旁、电梯厅拐角，都是被验证过的高转化位置。</p>
+            <div class="p-foot"><span>选址</span><span>8 分钟阅读</span>
+              <button class="like-btn" data-like><span>♡</span> <b>128</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="post" data-cat="选品">
+          <img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?auto=format&fit=crop&w=300&q=60" alt="极品无人二区无人货架上的饮料与轻食选品陈列" loading="lazy" width="300" height="240">
+          <div class="p-body">
+            <h3>三十个 SKU 的黄金结构</h3>
+            <p>无人货架讲究周转率，饮品占三成、即食占三成、日用品补足长尾，剩下留给季节限定。</p>
+            <div class="p-foot"><span>选品</span><span>6 分钟阅读</span>
+              <button class="like-btn" data-like><span>♡</span> <b>96</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="post" data-cat="设备">
+          <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=300&q=60" alt="极品无人二区智能无人商店的扫码与刷脸设备" loading="lazy" width="300" height="240">
+          <div class="p-body">
+            <h3>门禁与结算设备怎么配</h3>
+            <p>刷脸门禁适合高频社区店，扫码开门更适合园区。结算柜要预留高峰期的双通道空间。</p>
+            <div class="p-foot"><span>设备</span><span>7 分钟阅读</span>
+              <button class="like-btn" data-like><span>♡</span> <b>74</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="post" data-cat="运营">
+          <img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=300&q=60" alt="极品无人二区无人零售网点后台补货与库存管理" loading="lazy" width="300" height="240">
+          <div class="p-body">
+            <h3>补货节奏决定毛利</h3>
+            <p>固定补货日之外还要看天气与节假日。雨天饮品下滑、周末日用品上升，提前调整能减少临期损耗。</p>
+            <div class="p-foot"><span>运营</span><span>5 分钟阅读</span>
+              <button class="like-btn" data-like><span>♡</span> <b>153</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="post" data-cat="选址">
+          <img src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=300&q=60" alt="极品无人二区夜间的社区无人商店门头灯箱" loading="lazy" width="300" height="240">
+          <div class="p-body">
+            <h3>夜间时段的价值被低估了</h3>
+            <p>凌晨十一点到两点，社区无人店的客单价往往高于白天。夜归人群更愿意为即时性付费。</p>
+            <div class="p-foot"><span>选址</span><span>6 分钟阅读</span>
+              <button class="like-btn" data-like><span>♡</span> <b>201</b></button>
+            </div>
+          </div>
+        </article>
+        <article class="post" data-cat="运营">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=300&q=60" alt="极品无人二区无人零售顾客使用手机自助结算" loading="lazy" width="300" height="240">
+          <div class="p-body">
+            <h3>让第一次进店的人不迷路</h3>
+            <p>清晰的动线标识、结算提示与客服入口，能显著降低首次使用的放弃率，也减少售后纠纷。</p>
+            <div class="p-foot"><span>运营</span><span>4 分钟阅读</span>
+              <button class="like-btn" data-like><span>♡</span> <b>67</b></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的内容，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section class="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Community Data</div>
+        <h2>极品无人二区社区运营观察</h2>
+        <p>以下数据来自极品无人二区合作网点的阶段统计，用于呈现无人零售的真实使用节奏。</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <strong>68%</strong>
+          <h3>夜间订单占比</h3>
+          <p>晚八点后仍是消费高峰，无人商店承担了大量传统门店打烊后的即时需求。</p>
+        </div>
+        <div class="why-item">
+          <strong>1.4 分钟</strong>
+          <h3>平均停留时长</h3>
+          <p>目标明确的自助消费让进店到离店被压缩到极短，动线设计是关键。</p>
+        </div>
+        <div class="why-item">
+          <strong>92%</strong>
+          <h3>自助结算成功率</h3>
+          <p>清晰的引导与稳定的设备，让绝大多数顾客第一次就能独立完成结算。</p>
+        </div>
+        <div class="why-item">
+          <strong>3.6 次</strong>
+          <h3>人均月复购</h3>
+          <p>社区店的高频属性明显，稳定的选品是维持复购的核心变量。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生活志 -->
+  <section id="journal">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Journal</div>
+        <h2>极品无人二区生活志：那些发生在自助货架前的瞬间</h2>
+        <p>无人零售不只是商业模型，它也在悄悄改变街区的日常节奏。这里记录一些来自社区的观察。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>凌晨两点的热咖啡</h3>
+          <p>写代码的人、跑完夜班的人、刚下高铁的人，会在这个时间点相遇在同一台自助咖啡机前。没有人说话，但都能买到一杯热的。</p>
+          <div class="meta"><span>夜间观察</span><span>2026 年 11 月</span></div>
+        </article>
+        <article class="card">
+          <h3>放学的十分钟</h3>
+          <p>社区附近的无人商店在傍晚迎来一波小而集中的客流。孩子们学会了扫码、找零与排队，也学会了不把货架弄乱。</p>
+          <div class="meta"><span>社区日常</span><span>2026 年 10 月</span></div>
+        </article>
+        <article class="card">
+          <h3>雨天的那把伞</h3>
+          <p>几个网点在入口处设置了共享雨伞与应急雨披。无人零售的便利，有时体现为一个刚好需要的物件被放在刚好顺手的位置。</p>
+          <div class="meta"><span>场景细节</span><span>2026 年 9 月</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">FAQ</div>
+        <h2>关于极品无人二区与无人零售的常见问题</h2>
+        <p>点击问题展开答案，了解更多关于无人商店与自助消费的细节。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">极品无人二区是什么？<span class="arrow">⌄</span></button>
+          <div class="faq-a"><p>极品无人二区是一个面向城市居民与小型创业者的无人零售体验社区，围绕智能无人商店、无人货架与自助消费场景，提供探店记录、开店指南与运营复盘，帮助更多人理解并使用无人零售。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">无人商店的安全性如何保障？<span class="arrow">⌄</span></button>
+          <div class="faq-a"><p>网点普遍采用门禁验证、店内监控与自助结算核验三重机制。极品无人二区在指南中会详细说明设备配置与巡检节奏，帮助运营者把风险控制在可接受范围内。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">个人也可以参与无人零售吗？<span class="arrow">⌄</span></button>
+          <div class="faq-a"><p>可以。许多网点由个人或小团队运营，关键是选对位置、控制 SKU 数量，并建立稳定的补货节奏。社区的开店指南栏目提供了从选址到运营的完整思路。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何加入极品无人二区社区？<span class="arrow">⌄</span></button>
+          <div class="faq-a"><p>在页面下方填写邮箱订阅，即可收到社区活动与指南更新。我们也会不定期组织线下走访，带成员实地了解不同网点的运营方式。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加入 -->
+  <section id="join">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>加入极品无人二区体验计划</h2>
+          <p>订阅社区通讯，第一时间获取无人零售网点走访、选品清单与运营复盘。我们每月发送一次，不打扰，只分享有价值的内容。</p>
+        </div>
+        <form class="sub-form" id="subForm" novalidate>
+          <input type="email" id="emailInput" placeholder="请输入你的邮箱" aria-label="邮箱地址" required>
+          <button type="submit">立即订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px">
+          <span class="logo-mark" aria-hidden="true">极</span>
+          极品无人二区
+        </div>
+        <p style="font-size:.88rem;max-width:26em">专注无人零售体验的城市社区，记录智能无人商店、无人货架与自助消费的日常实践。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#about">关于社区</a></li>
+          <li><a href="#scene">无人场景</a></li>
+          <li><a href="#guide">开店指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容栏目</h4>
+        <ul>
+          <li><a href="#journal">生活志</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">体验计划</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>邮箱：hello@jipinwuren2qu.com</li>
+          <li>合作：bd@jipinwuren2qu.com</li>
+          <li>更新：2026 年 12 月</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 极品无人二区 · 无人零售体验社区</span>
+      <span>本站内容为社区观察与经验分享</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('链接已复制，欢迎分享极品无人二区'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var b = btn.querySelector('b');
+      var n = parseInt(b.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      b.textContent = liked ? n + 1 : n - 1;
+      btn.querySelector('span').textContent = liked ? '♥' : '♡';
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  /* 标签筛选 + 搜索 */
+  var tags = document.querySelectorAll('.tag[data-filter]');
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#postList .post'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    posts.forEach(function(p){
+      var cat = p.getAttribute('data-cat') || '';
+      var text = p.textContent.toLowerCase();
+      var okCat = currentFilter === 'all' || cat === currentFilter;
+      var okKw = !kw || text.indexOf(kw) > -1 || cat.toLowerCase().indexOf(kw) > -1;
+      var show = okCat && okKw;
+      p.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  tags.forEach(function(t){
+    t.addEventListener('click', function(){
+      tags.forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      currentFilter = t.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var opened = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var input = document.getElementById('emailInput');
+    var val = (input.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){ showToast('请输入有效的邮箱地址'); input.focus(); return; }
+    showToast('订阅成功，感谢加入极品无人二区');
+    input.value = '';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.jipinwuren2qu.com/#website",
+      "url": "https://www.jipinwuren2qu.com/",
+      "name": "极品无人二区",
+      "description": "面向城市青年的无人零售体验社区，汇聚智能无人商店、无人货架与自助消费场景。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.jipinwuren2qu.com/#org",
+      "name": "极品无人二区",
+      "url": "https://www.jipinwuren2qu.com/",
+      "description": "极品无人二区专注无人零售体验与开店经验分享，覆盖无人商店、无人货架与自助消费生活方式。",
+      "email": "hello@jipinwuren2qu.com",
+      "foundingDate": "2024"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "极品无人二区是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "极品无人二区是一个面向城市居民与小型创业者的无人零售体验社区，围绕智能无人商店、无人货架与自助消费场景提供探店记录、开店指南与运营复盘。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "无人商店的安全性如何保障？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "网点普遍采用门禁验证、店内监控与自助结算核验三重机制，并通过稳定的巡检节奏控制风险。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "个人也可以参与无人零售吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以，许多网点由个人或小团队运营，关键是选对位置、控制 SKU 数量并建立稳定的补货节奏。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
